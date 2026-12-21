@@ -10,3 +10,9 @@ Route::get('/health', function () {
 Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('/user', [AuthController::class, 'getAuthenticatedUser']);
 });
+
+Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
+    Route::get('/admin', function () {
+        return response()->json(['message' => 'Hello, admin!']);
+    });
+});
