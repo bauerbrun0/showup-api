@@ -34,7 +34,7 @@ class AuthController extends Controller
 
     public function getAuthenticatedUser(Request $request)
     {
-        return $request->user();
+        return $request->user()->load('roles')->toResource();
     }
 
     public function webLogout(Request $request)
