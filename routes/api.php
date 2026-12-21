@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/health', [HealthController::class, 'getHealth']);
 
 Route::prefix('v1')->group(function () {
+    Route::post('/register', [V1\RegistrationController::class, 'register']);
+
     Route::middleware(['auth:sanctum'])->group(function () {
         Route::get('/users/me', [V1\UserController::class, 'getAuthenticatedUser']);
     });

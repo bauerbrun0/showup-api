@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\LoginRequest;
 use Dedoc\Scramble\Attributes\Endpoint;
 use Dedoc\Scramble\Attributes\Group;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Validator;
 use Symfony\Component\HttpFoundation\Response;
 
 #[Group('Login', weight: 0)]
@@ -15,16 +15,9 @@ class WebLoginController extends Controller
     #[Endpoint(
         title: 'Log in user'
     )]
-    public function login(Request $request)
+    public function login(LoginRequest $request)
     {
-        $credentials = Validator::make($request->json()->all(), [
-            'email' => ['required', 'email'],
-            'password' => ['required'],
-        ], [
-            'email.required' => 'email_required',
-            'email.email' => 'invalid_email',
-            'password.required' => 'password_required',
-        ])->validate();
+        $credentials = $request->validated();
 
         if (! Auth::guard('web')->attempt($credentials)) {
             return response()->json(

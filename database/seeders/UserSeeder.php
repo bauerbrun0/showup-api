@@ -21,8 +21,6 @@ class UserSeeder extends Seeder
             'password' => 'password',
             'first_name' => 'Alice',
             'last_name' => 'Smith',
-            'email_verified_at' => null,
-            'remember_token' => null,
         ])->roles()->attach($adminRoleId);
 
         User::create([
@@ -30,8 +28,6 @@ class UserSeeder extends Seeder
             'password' => 'password',
             'first_name' => 'Bob',
             'last_name' => 'Smith',
-            'email_verified_at' => null,
-            'remember_token' => null,
         ])->roles()->attach($userRoleId);
     }
 }
