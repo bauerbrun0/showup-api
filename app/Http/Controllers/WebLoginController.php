@@ -7,9 +7,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Symfony\Component\HttpFoundation\Response;
 
-class AuthController extends Controller
+class WebLoginController extends Controller
 {
-    public function webLogin(Request $request)
+    public function login(Request $request)
     {
         $credentials = Validator::make($request->json()->all(), [
             'email' => ['required', 'email'],
@@ -32,12 +32,7 @@ class AuthController extends Controller
         return response()->json(['message' => 'Successful login!']);
     }
 
-    public function getAuthenticatedUser(Request $request)
-    {
-        return $request->user()->load('roles')->toResource();
-    }
-
-    public function webLogout(Request $request)
+    public function logout(Request $request)
     {
         Auth::guard('web')->logout();
 
