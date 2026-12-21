@@ -2,13 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use Dedoc\Scramble\Attributes\Endpoint;
+use Dedoc\Scramble\Attributes\Group;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Symfony\Component\HttpFoundation\Response;
 
+#[Group('Login', weight: 0)]
 class WebLoginController extends Controller
 {
+    #[Endpoint(
+        title: 'Log in user'
+    )]
     public function login(Request $request)
     {
         $credentials = Validator::make($request->json()->all(), [
@@ -32,6 +38,9 @@ class WebLoginController extends Controller
         return response()->json(['message' => 'Successful login!']);
     }
 
+    #[Endpoint(
+        title: 'Log out user'
+    )]
     public function logout(Request $request)
     {
         Auth::guard('web')->logout();

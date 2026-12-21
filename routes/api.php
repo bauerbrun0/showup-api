@@ -1,15 +1,14 @@
 <?php
 
+use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\V1;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/health', function () {
-    return response()->json(['health' => 'ok']);
-});
+Route::get('/health', [HealthController::class, 'getHealth']);
 
 Route::prefix('v1')->group(function () {
     Route::middleware(['auth:sanctum'])->group(function () {
-        Route::get('/user', [V1\UserController::class, 'getAuthenticatedUser']);
+        Route::get('/users/me', [V1\UserController::class, 'getAuthenticatedUser']);
     });
 
     Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
