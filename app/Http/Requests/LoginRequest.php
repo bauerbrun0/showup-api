@@ -32,7 +32,7 @@ class LoginRequest extends FormRequest
     {
         return [
             'email.required' => 'email_required',
-            'email.email' => 'invalid_email',
+            'email.email' => 'email_invalid',
             'password.required' => 'password_required',
         ];
     }
