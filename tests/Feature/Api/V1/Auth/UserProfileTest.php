@@ -16,7 +16,7 @@ describe('user profile', function () {
     });
 
     test('should return correct user info with authentication', function () {
-        login();
+        loginAsAdmin();
 
         $response = $this->getJson('/api/v1/users/me')
             ->assertOk()
@@ -33,10 +33,7 @@ describe('user profile', function () {
                 'created_at',
             ]]);
 
-        expect($response->json('data.created_at'))->toBeString()
-            ->and(strtotime($response->json('data.created_at')))->toBeInt();
-
-        expect($response->json('data.updated_at'))->toBeString()
-            ->and(strtotime($response->json('data.updated_at')))->toBeInt();
+        expect($response->json('data.created_at'))->toBeDateString();
+        expect($response->json('data.updated_at'))->toBeDateString();
     });
 });

@@ -10,11 +10,17 @@ describe('logout', function () {
     });
 
     test('should be able to log out after log in', function () {
-        login();
+        loginAsAdmin();
 
         $this->postJson('/logout')
             ->assertOk()
             ->assertJson(['message' => 'Successful logout!']);
+
+        Auth::forgetGuards();
+
+        $this->getJson('/api/v1/users/me')
+            ->assertUnauthorized();
+
     });
 
     test('should get error without login', function () {
