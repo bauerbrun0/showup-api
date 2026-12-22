@@ -16,10 +16,7 @@ describe('user profile', function () {
     });
 
     test('should return correct user info with authentication', function () {
-        $this->postJson('/login', [
-            'email' => 'alice@example.com',
-            'password' => 'password',
-        ])->assertOk();
+        login();
 
         $response = $this->getJson('/api/v1/users/me')
             ->assertOk()
