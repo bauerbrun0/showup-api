@@ -26,6 +26,7 @@ class EventResource extends JsonResource
             'location' => $this->location,
             'start' => $this->start,
             'end' => $this->end,
+            'capacity' => $this->capacity,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
             'user' => $this->whenLoaded(

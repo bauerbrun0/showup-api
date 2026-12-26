@@ -33,11 +33,12 @@ class EventController extends Controller
             });
         }
 
-        $sortBy = $fields['sort_by'] ?? 'created_at';
+        $sortBy = $fields['sort_by'] ?? 'start';
         $sortDirection = $fields['sort_direction'] ?? 'asc';
 
         $events = $query
             ->orderBy($sortBy, $sortDirection)
+            ->orderBy('id', 'asc')
             ->with('user.roles')
             ->paginate(
                 perPage: $fields['per_page'] ?? 15,
@@ -60,7 +61,7 @@ class EventController extends Controller
     )]
     public function show(Event $event)
     {
-        return new EventResource($event->load('user'));
+        return new EventResource($event->load('user.roles'));
     }
 
     #[Endpoint(

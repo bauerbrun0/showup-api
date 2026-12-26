@@ -28,7 +28,7 @@ class QueryEventsRequest extends FormRequest
             'per_page' => ['sometimes', 'integer', 'min:1', 'max:100'],
             'search_value' => ['sometimes', 'string', 'min:2', 'max:100'],
             'sort_direction' => ['sometimes', Rule::in(['asc', 'desc'])],
-            'sort_by' => ['sometimes', Rule::in(['created_at', 'title'])],
+            'sort_by' => ['sometimes', Rule::in(['created_at', 'title', 'start'])],
         ];
     }
 

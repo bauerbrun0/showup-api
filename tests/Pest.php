@@ -34,6 +34,14 @@ expect()->extend('toBeDateString', function () {
         ->and(strtotime($this->value))->toBeInt();
 });
 
+expect()->extend('toBeDateStringOrNull', function () {
+    if ($this->value === null) {
+        return $this->toBeNull();
+    }
+
+    return $this->toBeDateString();
+});
+
 /*
 |--------------------------------------------------------------------------
 | Functions

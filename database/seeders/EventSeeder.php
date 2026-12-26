@@ -71,7 +71,7 @@ class EventSeeder extends Seeder
             'location' => 'Mecsek, Pécs',
             'start' => '2027-03-14 09:00:00',
             'end' => '2027-03-14 14:00:00',
-            'capacity' => 40,
+            'capacity' => null,
             'user_id' => $aliceUserId,
         ]);
 
