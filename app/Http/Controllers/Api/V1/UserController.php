@@ -14,7 +14,7 @@ class UserController extends Controller
     #[Endpoint(
         title: 'Get authenticated user'
     )]
-    public function getAuthenticatedUser(Request $request)
+    public function show(Request $request)
     {
         return new UserResource($request->user()->load('roles'));
     }

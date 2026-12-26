@@ -9,8 +9,11 @@ Route::get('/health', [HealthController::class, 'getHealth']);
 Route::prefix('v1')->group(function () {
     Route::post('/register', [V1\RegistrationController::class, 'register']);
 
+    Route::query('/events', [V1\EventController::class, 'index']);
+    Route::get('/events/{event}', [V1\EventController::class, 'show']);
+
     Route::middleware(['auth:sanctum'])->group(function () {
-        Route::get('/users/me', [V1\UserController::class, 'getAuthenticatedUser']);
+        Route::get('/users/me', [V1\UserController::class, 'show']);
     });
 
     Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
