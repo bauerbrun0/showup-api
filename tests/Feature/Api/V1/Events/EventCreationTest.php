@@ -30,10 +30,27 @@ describe('create events', function () {
                 'start' => '2027-04-05T09:00:00.000000Z',
                 'end' => '2027-04-05T10:00:00.000000Z',
                 'capacity' => 30,
+                'user' => [
+                    'id' => 1,
+                    'email' => 'alice@example.com',
+                    'email_verified_at' => null,
+                    'first_name' => 'Alice',
+                    'last_name' => 'Smith',
+                    'roles' => ['admin'],
+                ],
+            ]])->assertJsonStructure(['data' => [
+                'updated_at',
+                'created_at',
+                'user' => [
+                    'updated_at',
+                    'created_at',
+                ],
             ]]);
 
         expect($response->json('data.created_at'))->toBeDateString();
         expect($response->json('data.updated_at'))->toBeDateString();
+        expect($response->json('data.user.updated_at'))->toBeDateString();
+        expect($response->json('data.user.created_at'))->toBeDateString();
 
         $this->getJson('/api/v1/events/17')
             ->assertOk()
@@ -45,6 +62,21 @@ describe('create events', function () {
                 'start' => '2027-04-05T09:00:00.000000Z',
                 'end' => '2027-04-05T10:00:00.000000Z',
                 'capacity' => 30,
+                'user' => [
+                    'id' => 1,
+                    'email' => 'alice@example.com',
+                    'email_verified_at' => null,
+                    'first_name' => 'Alice',
+                    'last_name' => 'Smith',
+                    'roles' => ['admin'],
+                ],
+            ]])->assertJsonStructure(['data' => [
+                'updated_at',
+                'created_at',
+                'user' => [
+                    'updated_at',
+                    'created_at',
+                ],
             ]]);
     });
 
