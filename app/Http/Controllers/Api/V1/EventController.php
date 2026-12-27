@@ -95,6 +95,8 @@ class EventController extends Controller
     )]
     public function destroy(Event $event)
     {
-        //
+        $event->delete();
+
+        return response()->noContent(Response::HTTP_NO_CONTENT);
     }
 }

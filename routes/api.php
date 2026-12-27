@@ -19,5 +19,6 @@ Route::prefix('v1')->group(function () {
     Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
         Route::post('/events', [V1\EventController::class, 'store']);
         Route::patch('events/{event}', [V1\EventController::class, 'update']);
+        Route::delete('/events/{event}', [V1\EventController::class, 'destroy']);
     });
 });
