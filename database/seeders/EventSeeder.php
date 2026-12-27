@@ -14,6 +14,7 @@ class EventSeeder extends Seeder
     public function run(): void
     {
         $aliceUserId = User::where('first_name', 'Alice')->value('id');
+        $robertUserId = User::where('first_name', 'Robert')->value('id');
 
         Event::create([
             'title' => 'Zsolnay Cultural Quarter Art Walk',
@@ -32,7 +33,7 @@ class EventSeeder extends Seeder
             'start' => '2027-03-12 18:00:00',
             'end' => '2027-03-12 23:00:00',
             'capacity' => 50,
-            'user_id' => $aliceUserId,
+            'user_id' => $robertUserId,
         ]);
 
         Event::create([

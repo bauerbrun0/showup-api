@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['title', 'description', 'location', 'start', 'end', 'capacity', 'user_id'])]
+#[Fillable(['title', 'description', 'location', 'start', 'end', 'capacity'])]
 class Event extends Model
 {
     /**

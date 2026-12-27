@@ -24,6 +24,13 @@ class UserSeeder extends Seeder
         ])->roles()->attach($adminRoleId);
 
         User::create([
+            'email' => 'robert@example.com',
+            'password' => 'password',
+            'first_name' => 'Robert',
+            'last_name' => 'Smith',
+        ])->roles()->attach($adminRoleId);
+
+        User::create([
             'email' => 'bob@example.com',
             'password' => 'password',
             'first_name' => 'Bob',

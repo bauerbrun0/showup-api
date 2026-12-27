@@ -83,7 +83,11 @@ class EventController extends Controller
     )]
     public function update(UpdateEventRequest $request, Event $event)
     {
-        //
+        $fields = $request->validated();
+
+        $event->update($fields);
+
+        return new EventResource($event->load('user.roles'));
     }
 
     #[Endpoint(

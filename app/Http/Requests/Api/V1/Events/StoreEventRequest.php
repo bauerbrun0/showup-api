@@ -53,7 +53,6 @@ class StoreEventRequest extends FormRequest
             'end.date' => 'end_date',
             'end.after_or_equal' => 'end_after_or_equal',
             'capacity.required' => 'capacity_required',
-            'capacity.nullable' => 'capacity_nullable',
             'capacity.integer' => 'capacity_integer',
             'capacity.min' => 'capacity_min_:min',
         ];

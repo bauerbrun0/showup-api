@@ -80,7 +80,7 @@ describe('create events', function () {
             ]]);
     });
 
-    test('should get an error if user is not logged in', function () {
+    test('should get an error if the user is not logged in', function () {
         $this->postJson('/api/v1/events', [
             'title' => 'New event',
             'description' => 'This is the description of the new event',
