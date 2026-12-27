@@ -18,8 +18,8 @@ describe('query events', function () {
                 'title' => 'Zsolnay Cultural Quarter Art Walk',
                 'description' => 'A guided afternoon exploring contemporary exhibitions, ceramic art, and the historic architecture of the Zsolnay Cultural Quarter.',
                 'location' => 'Pécs',
-                'start' => '2027-03-12 14:00:00',
-                'end' => '2027-03-12 17:00:00',
+                'start' => '2027-03-12T14:00:00.000000Z',
+                'end' => '2027-03-12T17:00:00.000000Z',
                 'capacity' => 10,
                 'user' => [
                     'id' => 1,

@@ -17,8 +17,6 @@ Route::prefix('v1')->group(function () {
     });
 
     Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
-        Route::get('/admin', function () {
-            return response()->json(['message' => 'Hello, admin!']);
-        });
+        Route::post('/events', [V1\EventController::class, 'store']);
     });
 });

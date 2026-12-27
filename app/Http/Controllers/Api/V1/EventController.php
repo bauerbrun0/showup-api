@@ -11,6 +11,7 @@ use App\Http\Resources\Api\V1\Events\EventResource;
 use App\Models\Event;
 use Dedoc\Scramble\Attributes\Endpoint;
 use Dedoc\Scramble\Attributes\Group;
+use Symfony\Component\HttpFoundation\Response;
 
 #[Group('V1 - Events')]
 class EventController extends Controller
@@ -53,7 +54,20 @@ class EventController extends Controller
     )]
     public function store(StoreEventRequest $request)
     {
-        //
+        $fields = $request->validated();
+
+        $event = $request->user()->events()->create([
+            'title' => $fields['title'],
+            'description' => $fields['description'],
+            'location' => $fields['location'],
+            'start' => $fields['start'],
+            'end' => $fields['end'],
+            'capacity' => $fields['capacity'],
+        ]);
+
+        return new EventResource($event->load(['user.roles']))
+            ->response()
+            ->setStatusCode(Response::HTTP_CREATED);
     }
 
     #[Endpoint(
