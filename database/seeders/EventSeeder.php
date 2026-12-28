@@ -68,7 +68,27 @@ class EventSeeder extends Seeder
 
         Event::create([
             'title' => 'Mecsek Weekend Hiking Meetup',
-            'description' => 'A group hike through the Mecsek hills with scenic stops, a picnic break, and plenty of time to meet fellow outdoor enthusiasts.',
+            'description' => 'Join us for a memorable group hiking adventure through the beautiful Mecsek hills! Whether you\'re an experienced hiker or simply someone who enjoys spending time outdoors, this is a great opportunity to explore nature, discover scenic trails, and meet like-minded people along the way.
+
+We\'ll spend the day walking through the picturesque landscapes of the Mecsek, enjoying peaceful forest paths, rolling hills, and breathtaking viewpoints. The route will take us through a variety of natural surroundings, with plenty of opportunities to stop, take photos, appreciate the scenery, and simply enjoy being away from the noise and rush of everyday life.
+
+This isn\'t a race or a competition, so there\'s no need to rush. We\'ll keep a comfortable, relaxed pace that allows everyone to enjoy the experience. We\'ll take several breaks along the way, including stops at scenic locations where we can catch our breath, admire the surroundings, and share a few conversations. The goal is to enjoy the journey just as much as the destination.
+
+One of the highlights of the day will be a picnic break in a beautiful spot along the route. Bring something tasty to eat and drink, find a comfortable place to sit, and enjoy a well-deserved rest surrounded by nature. It\'s also a perfect opportunity to get to know the other participants, exchange stories, and make some new connections.
+
+And that\'s really what this hike is all about: enjoying the outdoors together. Whether you come with friends or join on your own, you\'ll be welcomed into the group. You don\'t need to know anyone beforehand or have any particular expectations. Just bring a positive attitude, a little curiosity, and a willingness to spend a few hours exploring.
+
+What to expect: A scenic group hike through the Mecsek hills, beautiful forest trails, natural landscapes, panoramic viewpoints, a relaxed walking pace, regular breaks, plenty of opportunities to take photos, and a picnic break to recharge and spend some time together. Most importantly, expect a friendly and welcoming atmosphere where you can meet new people and enjoy a refreshing day outdoors.
+
+What to bring: Comfortable hiking shoes suitable for forest trails and uneven terrain, weather-appropriate clothing, enough water to stay hydrated, some snacks or a packed lunch for our picnic break, and a small backpack to carry your belongings. Sunscreen, a hat, or a rain jacket might also come in handy depending on the weather.
+
+Please arrive on time so we can start the hike together. Make sure you\'re comfortable walking for an extended period and bring everything you need to enjoy the day. The exact route and walking conditions may depend on the weather and trail conditions, but we\'ll aim to make the experience enjoyable for everyone.
+
+Most importantly, don\'t worry if you\'re coming alone! Group hikes are a wonderful way to meet people naturally, without the pressure of formal introductions or planned activities. Conversations tend to happen along the trail, during breaks, and over lunch.
+
+So, if you\'re looking for a reason to get outside, discover more of the Mecsek, enjoy a relaxed hike, or simply spend a nice day with friendly people, we\'d love to have you join us.
+
+Lace up your hiking boots, pack your picnic, and come along for a day of fresh air, beautiful views, good conversations, and new experiences. See you on the trail!',
             'location' => 'Mecsek, Pécs',
             'start' => '2027-03-14 09:00:00',
             'end' => '2027-03-14 14:00:00',

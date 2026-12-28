@@ -217,7 +217,7 @@ describe('query events', function () {
         ])
             ->assertUnprocessable()
             ->assertJson(['errors' => [
-                'per_page' => ['per_page_max_100'],
+                'per_page' => ['per_page_max_50'],
             ]]);
     });
 
