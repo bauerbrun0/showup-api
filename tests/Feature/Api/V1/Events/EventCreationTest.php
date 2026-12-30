@@ -80,6 +80,19 @@ describe('create events', function () {
             ]]);
     });
 
+    test('should be able to create an event with unlimited capacity', function () {
+        loginAsAdmin();
+
+        $this->postJson('/api/v1/events', [
+            'title' => 'New event',
+            'description' => 'This is the description of the new event',
+            'location' => 'Pécs',
+            'start' => '2027-04-05T09:00:00.000Z',
+            'end' => '2027-04-05T10:00:00.000Z',
+            'capacity' => null,
+        ])->assertCreated();
+    });
+
     test('should get an error if the user is not logged in', function () {
         $this->postJson('/api/v1/events', [
             'title' => 'New event',

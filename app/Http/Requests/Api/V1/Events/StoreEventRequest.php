@@ -28,7 +28,7 @@ class StoreEventRequest extends FormRequest
             'location' => ['required', 'string', 'min:2', 'max:255'],
             'start' => ['required', 'date'],
             'end' => ['required', 'date', 'after_or_equal:start'],
-            'capacity' => ['required', 'nullable', 'integer', 'min:1'],
+            'capacity' => ['present', 'nullable', 'integer', 'min:1'],
         ];
     }
 
@@ -52,7 +52,7 @@ class StoreEventRequest extends FormRequest
             'end.required' => 'end_required',
             'end.date' => 'end_date',
             'end.after_or_equal' => 'end_after_or_equal',
-            'capacity.required' => 'capacity_required',
+            'capacity.present' => 'capacity_required',
             'capacity.integer' => 'capacity_integer',
             'capacity.min' => 'capacity_min_:min',
         ];
