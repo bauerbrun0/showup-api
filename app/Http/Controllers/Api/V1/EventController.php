@@ -34,6 +34,10 @@ class EventController extends Controller
             });
         }
 
+        if (empty($fields['past_events'])) {
+            $query->where('start', '>=', now());
+        }
+
         $sortBy = $fields['sort_by'] ?? 'start';
         $sortDirection = $fields['sort_direction'] ?? 'asc';
 

@@ -3,6 +3,7 @@
 use Database\Seeders\EventSeeder;
 use Database\Seeders\RoleSeeder;
 use Database\Seeders\UserSeeder;
+use Illuminate\Support\Carbon;
 
 describe('query events', function () {
     beforeEach(function () {
@@ -464,7 +465,7 @@ describe('query events', function () {
         expect($titleValues)->toBe($sortedTitleValues);
     });
 
-    test('should get error on invalid sort_by and sort_direction fields ', function () {
+    test('should get error on invalid sort_by and sort_direction fields', function () {
         $this->queryJson('/api/v1/events', [
             'sort_by' => 'invalid',
             'sort_direction' => 'invalid',
@@ -485,5 +486,51 @@ describe('query events', function () {
                 'sort_direction' => ['sort_direction_in'],
             ]]);
 
+    });
+
+    test('should be able to include past events', function () {
+        $response = $this->queryJson('/api/v1/events', [
+            'past_events' => true,
+        ])
+            ->assertOk()
+            ->assertJson([
+                'meta' => [
+                    'current_page' => 1,
+                    'from' => 1,
+                    'last_page' => 2,
+                    'per_page' => 15,
+                    'to' => 15,
+                    'total' => 17,
+                ],
+            ]);
+
+        expect(Carbon::parse($response->json('data.0.start')))
+            ->toBeLessThanOrEqual(now());
+    });
+
+    test('should exclude past events by default', function () {
+        $response = $this->queryJson('/api/v1/events')
+            ->assertOk();
+
+        expect(Carbon::parse($response->json('data.0.start')))
+            ->toBeGreaterThan(now());
+    });
+
+    test('should get error on invalid past events fields', function () {
+        $this->queryJson('/api/v1/events', [
+            'past_events' => 10,
+        ])
+            ->assertUnprocessable()
+            ->assertJson(['errors' => [
+                'past_events' => ['past_events_boolean'],
+            ]]);
+
+        $this->queryJson('/api/v1/events', [
+            'past_events' => 'invalid',
+        ])
+            ->assertUnprocessable()
+            ->assertJson(['errors' => [
+                'past_events' => ['past_events_boolean'],
+            ]]);
     });
 });

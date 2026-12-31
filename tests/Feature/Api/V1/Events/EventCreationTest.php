@@ -23,7 +23,7 @@ describe('create events', function () {
             'capacity' => 30,
         ])->assertCreated()
             ->assertJson(['data' => [
-                'id' => 17,
+                'id' => 18,
                 'title' => 'New event',
                 'description' => 'This is the description of the new event',
                 'location' => 'Pécs',
@@ -52,10 +52,10 @@ describe('create events', function () {
         expect($response->json('data.user.updated_at'))->toBeDateString();
         expect($response->json('data.user.created_at'))->toBeDateString();
 
-        $this->getJson('/api/v1/events/17')
+        $this->getJson('/api/v1/events/18')
             ->assertOk()
             ->assertJson(['data' => [
-                'id' => 17,
+                'id' => 18,
                 'title' => 'New event',
                 'description' => 'This is the description of the new event',
                 'location' => 'Pécs',

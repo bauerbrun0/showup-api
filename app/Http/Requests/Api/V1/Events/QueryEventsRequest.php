@@ -29,6 +29,7 @@ class QueryEventsRequest extends FormRequest
             'search_value' => ['sometimes', 'string', 'min:2', 'max:100'],
             'sort_direction' => ['sometimes', Rule::in(['asc', 'desc'])],
             'sort_by' => ['sometimes', Rule::in(['created_at', 'title', 'start'])],
+            'past_events' => ['sometimes', 'boolean'],
         ];
     }
 
@@ -45,6 +46,7 @@ class QueryEventsRequest extends FormRequest
             'search_value.max' => 'search_value_max_:max',
             'sort_direction.in' => 'sort_direction_in',
             'sort_by.in' => 'sort_by_in',
+            'past_events.boolean' => 'past_events_boolean',
         ];
     }
 }

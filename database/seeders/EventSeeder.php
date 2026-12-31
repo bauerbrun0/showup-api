@@ -195,5 +195,15 @@ Lace up your hiking boots, pack your picnic, and come along for a day of fresh a
             'capacity' => 22,
             'user_id' => $aliceUserId,
         ]);
+
+        Event::create([
+            'title' => 'Autumn Hiking Adventure',
+            'description' => 'Join us for a guided hike through the beautiful Mecsek hills, explore scenic forest trails, discover local wildlife, and enjoy the autumn colors.',
+            'location' => 'Tettye, Pécs',
+            'start' => '2025-10-12 09:00:00',
+            'end' => '2025-10-12 13:00:00',
+            'capacity' => 18,
+            'user_id' => $aliceUserId,
+        ]);
     }
 }
