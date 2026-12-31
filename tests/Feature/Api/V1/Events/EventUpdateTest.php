@@ -233,6 +233,13 @@ describe('update events', function () {
         loginAsAdmin();
 
         $this->patchJson('/api/v1/events/1', [
+            'title' => '',
+        ])->assertUnprocessable()
+            ->assertJson(['errors' => [
+                'title' => ['title_required'],
+            ]]);
+
+        $this->patchJson('/api/v1/events/1', [
             'title' => 1,
         ])->assertUnprocessable()
             ->assertJson(['errors' => [
@@ -258,6 +265,13 @@ describe('update events', function () {
         loginAsAdmin();
 
         $this->patchJson('/api/v1/events/1', [
+            'description' => '',
+        ])->assertUnprocessable()
+            ->assertJson(['errors' => [
+                'description' => ['description_required'],
+            ]]);
+
+        $this->patchJson('/api/v1/events/1', [
             'description' => 1,
         ])->assertUnprocessable()
             ->assertJson(['errors' => [
@@ -281,6 +295,13 @@ describe('update events', function () {
 
     test('should get error for invalid location field', function () {
         loginAsAdmin();
+
+        $this->patchJson('/api/v1/events/1', [
+            'location' => '',
+        ])->assertUnprocessable()
+            ->assertJson(['errors' => [
+                'location' => ['location_required'],
+            ]]);
 
         $this->patchJson('/api/v1/events/1', [
             'location' => 1,
@@ -326,6 +347,13 @@ describe('update events', function () {
         loginAsAdmin();
 
         $this->patchJson('/api/v1/events/1', [
+            'start' => null,
+        ])->assertUnprocessable()
+            ->assertJson(['errors' => [
+                'start' => ['start_required'],
+            ]]);
+
+        $this->patchJson('/api/v1/events/1', [
             'start' => 1,
         ])->assertUnprocessable()
             ->assertJson(['errors' => [
@@ -349,6 +377,13 @@ describe('update events', function () {
 
     test('should get error for invalid end field', function () {
         loginAsAdmin();
+
+        $this->patchJson('/api/v1/events/1', [
+            'end' => null,
+        ])->assertUnprocessable()
+            ->assertJson(['errors' => [
+                'end' => ['end_required'],
+            ]]);
 
         $this->patchJson('/api/v1/events/1', [
             'end' => 1,
