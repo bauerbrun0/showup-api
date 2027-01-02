@@ -34,6 +34,11 @@ class User extends Authenticatable
         return $this->hasMany(Event::class);
     }
 
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class);
+    }
+
     public function hasRole(string $role): bool
     {
         return $this->roles()->where('name', '=', $role)->exists();
