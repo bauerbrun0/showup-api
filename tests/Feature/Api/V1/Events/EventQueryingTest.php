@@ -1,5 +1,6 @@
 <?php
 
+use Database\Seeders\BookingSeeder;
 use Database\Seeders\EventSeeder;
 use Database\Seeders\RoleSeeder;
 use Database\Seeders\UserSeeder;
@@ -10,6 +11,7 @@ describe('query events', function () {
         $this->seed(RoleSeeder::class);
         $this->seed(UserSeeder::class);
         $this->seed(EventSeeder::class);
+        $this->seed(BookingSeeder::class);
     });
 
     test('should get the specific event if it exists', function () {
@@ -30,6 +32,7 @@ describe('query events', function () {
                     'last_name' => 'Smith',
                     'roles' => ['admin'],
                 ],
+                'attending' => 10,
             ]])
             ->assertJsonStructure(['data' => [
                 'updated_at',
@@ -44,6 +47,45 @@ describe('query events', function () {
         expect($response->json('data.updated_at'))->toBeDateString();
         expect($response->json('data.user.updated_at'))->toBeDateString();
         expect($response->json('data.user.created_at'))->toBeDateString();
+    });
+
+    test('should include user booking if the logged in user has booked this event', function () {
+        loginAsAdmin();
+        $response = $this->getJson('/api/v1/events/1')
+            ->assertOk()
+            ->assertJson(['data' => [
+                'title' => 'Zsolnay Cultural Quarter Art Walk',
+                'user' => [
+                    'id' => 1,
+                    'email' => 'alice@example.com',
+                    'email_verified_at' => null,
+                    'first_name' => 'Alice',
+                    'last_name' => 'Smith',
+                    'roles' => ['admin'],
+                ],
+                'user_booking' => [
+                    'id' => 1,
+                    'spots' => 2,
+                ],
+            ]])
+            ->assertJsonStructure(['data' => [
+                'user_booking' => [
+                    'updated_at',
+                    'created_at',
+                ],
+            ]]);
+
+        expect($response->json('data.user_booking.created_at'))->toBeDateString();
+        expect($response->json('data.user_booking.updated_at'))->toBeDateString();
+    });
+
+    test('should have null as user booking if the logged in user has not booked this event', function () {
+        loginAsAdmin();
+        $this->getJson('/api/v1/events/2')
+            ->assertOk()
+            ->assertJson(['data' => [
+                'user_booking' => null,
+            ]]);
     });
 
     test('should get error if the event does not exist', function () {
@@ -88,6 +130,7 @@ describe('query events', function () {
                             'updated_at',
                             'roles',
                         ],
+                        'attending',
                     ],
                 ],
             ]);
@@ -119,6 +162,20 @@ describe('query events', function () {
         expect($response->json('data.*.user.roles'))->each(
             fn ($roles) => $roles->each->toBeIn(['user', 'admin'])
         );
+        expect($response->json('data.*.attending'))->each->toBeInt();
+    });
+
+    test('should have user booking fields when a logged in user is querying events', function () {
+        loginAsAdmin();
+        $this->queryJson('/api/v1/events')
+            ->assertOk()
+            ->assertJsonStructure([
+                'data' => [
+                    '*' => [
+                        'user_booking',
+                    ],
+                ],
+            ]);
     });
 
     test('should be able to get a specific page', function () {

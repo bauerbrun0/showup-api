@@ -45,6 +45,8 @@ describe('update events', function () {
                     'updated_at',
                     'created_at',
                 ],
+                'attending',
+                'user_booking',
             ]]);
 
         expect($response->json('data.created_at'))->toBeDateString();
@@ -77,6 +79,8 @@ describe('update events', function () {
                     'updated_at',
                     'created_at',
                 ],
+                'attending',
+                'user_booking',
             ]]);
     });
 
@@ -114,6 +118,8 @@ describe('update events', function () {
                     'updated_at',
                     'created_at',
                 ],
+                'attending',
+                'user_booking',
             ]]);
 
         expect($response->json('data.created_at'))->toBeDateString();
@@ -146,6 +152,8 @@ describe('update events', function () {
                     'updated_at',
                     'created_at',
                 ],
+                'attending',
+                'user_booking',
             ]]);
     });
 

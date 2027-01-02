@@ -38,6 +38,8 @@ describe('create events', function () {
                     'last_name' => 'Smith',
                     'roles' => ['admin'],
                 ],
+                'attending' => 0,
+                'user_booking' => null,
             ]])->assertJsonStructure(['data' => [
                 'updated_at',
                 'created_at',
@@ -70,6 +72,8 @@ describe('create events', function () {
                     'last_name' => 'Smith',
                     'roles' => ['admin'],
                 ],
+                'attending' => 0,
+                'user_booking' => null,
             ]])->assertJsonStructure(['data' => [
                 'updated_at',
                 'created_at',
