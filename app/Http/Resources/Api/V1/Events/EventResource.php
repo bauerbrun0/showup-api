@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Api\V1\Events;
 
+use App\Http\Resources\Api\V1\Booking\BookingResource;
 use App\Http\Resources\Api\V1\UserResource;
 use App\Models\Event;
 use Illuminate\Http\Request;
@@ -31,6 +32,13 @@ class EventResource extends JsonResource
             'updated_at' => $this->updated_at,
             'user' => $this->whenLoaded(
                 'user', fn () => new UserResource($this->user)
+            ),
+            'attending' => $this->whenLoaded(
+                'bookings', fn () => $this->bookings->sum('spots')
+            ),
+            'user_booking' => $this->when(
+                $request->user(),
+                fn () => new BookingResource($this->bookings()->where('user_id', $request->user()->id)->first())
             ),
         ];
     }

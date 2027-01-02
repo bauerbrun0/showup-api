@@ -44,7 +44,7 @@ class EventController extends Controller
         $events = $query
             ->orderBy($sortBy, $sortDirection)
             ->orderBy('id', 'asc')
-            ->with('user.roles')
+            ->with(['user.roles', 'bookings'])
             ->paginate(
                 perPage: $fields['per_page'] ?? 15,
                 page: $fields['page'] ?? 1
@@ -69,7 +69,7 @@ class EventController extends Controller
             'capacity' => $fields['capacity'],
         ]);
 
-        return new EventResource($event->load(['user.roles']))
+        return new EventResource($event->load(['user.roles', 'bookings']))
             ->response()
             ->setStatusCode(Response::HTTP_CREATED);
     }
@@ -79,7 +79,7 @@ class EventController extends Controller
     )]
     public function show(Event $event)
     {
-        return new EventResource($event->load('user.roles'));
+        return new EventResource($event->load(['user.roles', 'bookings']));
     }
 
     #[Endpoint(
@@ -91,7 +91,7 @@ class EventController extends Controller
 
         $event->update($fields);
 
-        return new EventResource($event->load('user.roles'));
+        return new EventResource($event->load(['user.roles', 'bookings']));
     }
 
     #[Endpoint(
